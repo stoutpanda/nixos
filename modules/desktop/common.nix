@@ -100,6 +100,12 @@ in
   # ZSA keyboards (Moonlander, Voyager) and their flashing tools.
   hardware.keyboard.zsa.enable = true;
 
+  # MikroTik Winbox (switch/router management). openFirewall: neighbor discovery + MAC connect.
+  programs.winbox = {
+    enable = true;
+    openFirewall = true;
+  };
+
   # Electron and Chromium apps run native Wayland.
   environment.sessionVariables.NIXOS_OZONE_WL = "1";
 
