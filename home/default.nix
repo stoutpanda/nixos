@@ -9,6 +9,7 @@
     ./editor.nix
     ./apps.nix
     ./ai.nix
+    ./learnharness.nix
   ];
 
   home.stateVersion = "26.05";
