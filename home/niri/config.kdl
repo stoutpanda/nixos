@@ -431,6 +431,9 @@ binds {
     Mod+Comma hotkey-overlay-title="Noctalia Settings" { spawn-sh "noctalia msg settings-toggle"; }
     Alt+Tab { spawn-sh "noctalia msg window-switcher hold"; }
 
+    // Dictation: press to start, press again to transcribe and type (home/niri/dictate.sh).
+    Mod+Shift+D hotkey-overlay-title="Dictate (toggle)" { spawn "dictate"; }
+
     // Use spawn-sh to run a shell command. Do this if you need pipes, multiple commands, etc.
     // Note: the entire command goes as a single argument. It's passed verbatim to `sh -c`.
     // For example, this is a standard bind to toggle the screen reader (orca).

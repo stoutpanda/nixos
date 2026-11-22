@@ -79,6 +79,24 @@ in
       ];
       text = builtins.readFile ./niri/chat-layout.sh;
     })
+
+    # Local speech-to-text on Mod+Shift+D. Vulkan build runs on the Arc iGPU.
+    (pkgs.writeShellApplication {
+      name = "dictate";
+      runtimeInputs = with pkgs; [
+        whisper-cpp-vulkan
+        pipewire
+        wtype
+        libnotify
+        gnused
+        coreutils
+      ];
+      runtimeEnv.WHISPER_MODEL = pkgs.fetchurl {
+        url = "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small.en.bin";
+        sha256 = "0p8yqkwvpl9lyy43yajk305bps0v5z1qgyg0jwh35j7cb1nqs4y6";
+      };
+      text = builtins.readFile ./niri/dictate.sh;
+    })
   ];
 
   # Written to ~/.config/noctalia/config.toml and validated at build time.
