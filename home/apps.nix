@@ -18,7 +18,7 @@
     remmina
     gimp
     teams-for-linux
-    hexchat
+    # hexchat removed in 26.11 (archived upstream, gtk2); pick a replacement IRC client
     teamspeak6-client
     # Signal's data is encrypted with KWallet (safeStorageBackend in ~/.config/Signal/config.json).
     # Outside Plasma it would guess gnome-libsecret and refuse to open, so pin the backend.
