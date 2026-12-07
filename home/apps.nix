@@ -12,15 +12,24 @@
   programs.rbw.enable = true; # Bitwarden CLI: rbw config set email ..., then rbw get <name>
 
   home.packages = with pkgs; [
-    claude-code
     obsidian
     discord
     vlc
     remmina
     gimp
     teams-for-linux
-    hexchat
+    # hexchat removed in 26.11 (archived upstream, gtk2); pick a replacement IRC client
     teamspeak6-client
-    rpi-imager
+    # Signal's data is encrypted with KWallet (safeStorageBackend in ~/.config/Signal/config.json).
+    # Outside Plasma it would guess gnome-libsecret and refuse to open, so pin the backend.
+    (symlinkJoin {
+      name = "signal-desktop";
+      paths = [ signal-desktop ];
+      nativeBuildInputs = [ makeWrapper ];
+      postBuild = "wrapProgram $out/bin/signal-desktop --add-flags --password-store=kwallet6";
+    })
+    zapzap # WhatsApp (web client wrapper; there is no official Linux app)
+    libreoffice-fresh
+    qalculate-gtk # calculator: units, currency, symbolic math
   ];
 }

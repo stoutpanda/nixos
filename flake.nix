@@ -1,22 +1,28 @@
 {
-  description = "NixOS laptops: voidreliquary (Framework 13 Pro) and whitedwarf (ASUS Zephyrus G14).";
+  description = "NixOS laptops: voidreliquary (Framework 13 Pro) and moonflower (ASUS Zephyrus G14).";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     nixos-hardware.url = "github:NixOS/nixos-hardware";
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     disko = {
       url = "github:nix-community/disko/latest";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # AI coding agents. No nixpkgs follows: upstream builds against its own nixpkgs, which keeps its binary cache usable.
+    llm-agents.url = "github:numtide/llm-agents.nix";
     catppuccin = {
       url = "github:catppuccin/nix";
       inputs.nixpkgs.follows = "nixpkgs-unstable"; # its build tools (whiskers) need a newer Rust than stable
     };
+    # Noctalia shell and greeter for the niri desktop. No nixpkgs follows: keeps noctalia.cachix.org usable.
+    # The cachix branch only advances to commits that are already in the cache.
+    noctalia.url = "github:noctalia-dev/noctalia/cachix";
+    noctalia-greeter.url = "github:noctalia-dev/noctalia-greeter";
   };
 
   outputs =
@@ -26,6 +32,7 @@
       home-manager,
       disko,
       catppuccin,
+      llm-agents,
       ...
     }@inputs:
     let
@@ -41,7 +48,11 @@
             home-manager.nixosModules.home-manager
             {
               nixpkgs.config.allowUnfree = true;
-              nixpkgs.overlays = [ (import ./overlays/unstable.nix { inherit nixpkgs-unstable; }) ];
+              nixpkgs.overlays = [
+                (import ./overlays/unstable.nix { inherit nixpkgs-unstable; })
+                (import ./overlays/llm-agents.nix { inherit llm-agents; })
+                (import ./overlays/fixes.nix)
+              ];
 
               # Home Manager runs inside nixos-rebuild: one command applies system and user config.
               home-manager = {
@@ -66,7 +77,7 @@
 
       nixosConfigurations = {
         voidreliquary = mkHost "voidreliquary";
-        whitedwarf = mkHost "whitedwarf";
+        moonflower = mkHost "moonflower";
       };
     };
 }
