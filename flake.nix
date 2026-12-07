@@ -15,7 +15,7 @@
     };
     catppuccin = {
       url = "github:catppuccin/nix";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.nixpkgs.follows = "nixpkgs-unstable"; # its build tools (whiskers) need a newer Rust than stable
     };
   };
 

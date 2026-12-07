@@ -12,4 +12,5 @@ in
   inherit unstable;
   steam = unstable.steam;
   mangohud = unstable.mangohud;
+  discord = unstable.discord; # Discord refuses to start when the host build lags its update server
 }
