@@ -208,6 +208,7 @@ in
   catppuccin.gtk.icon.enable = true;
   catppuccin.cursors.enable = true;
   home.pointerCursor = {
+    enable = true;
     size = 24;
     gtk.enable = true;
     x11.enable = true;

@@ -92,10 +92,8 @@ in
   hardware.openrazer.enable = true;
 
   # Logitech Unifying/Bolt receivers: udev rules plus Solaar for pairing and battery status.
-  hardware.logitech.wireless = {
-    enable = true;
-    enableGraphical = true;
-  };
+  hardware.logitech.wireless.enable = true;
+  programs.solaar.enable = true;
 
   # ZSA keyboards (Moonlander, Voyager) and their flashing tools.
   hardware.keyboard.zsa.enable = true;

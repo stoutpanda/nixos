@@ -38,9 +38,9 @@
   programs.fzf = {
     enable = true;
     defaultCommand = "fd --type f --hidden --follow --exclude .git";
-    fileWidgetCommand = "fd --type f --hidden --follow --exclude .git";
-    fileWidgetOptions = [ "--preview 'bat --color=always --line-range=:100 {}'" ];
-    changeDirWidgetCommand = "fd --type d --hidden --follow --exclude .git";
+    fileWidget.command = "fd --type f --hidden --follow --exclude .git";
+    fileWidget.options = [ "--preview 'bat --color=always --line-range=:100 {}'" ];
+    changeDirWidget.command = "fd --type d --hidden --follow --exclude .git";
   };
 
   programs.eza = {
