@@ -17,7 +17,7 @@
     llm-agents.url = "github:numtide/llm-agents.nix";
     catppuccin = {
       url = "github:catppuccin/nix";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.nixpkgs.follows = "nixpkgs-unstable"; # its build tools (whiskers) need a newer Rust than stable
     };
     # Noctalia shell and greeter for the niri desktop. No nixpkgs follows: keeps noctalia.cachix.org usable.
     # The cachix branch only advances to commits that are already in the cache.
