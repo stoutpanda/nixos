@@ -76,6 +76,7 @@ in
         pkgs.niri
         pkgs.jq
         pkgs.util-linux
+        pkgs.systemd # busctl: wait for KWallet before starting Signal
       ];
       text = builtins.readFile ./niri/chat-layout.sh;
     })

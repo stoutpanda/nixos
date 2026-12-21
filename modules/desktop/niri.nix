@@ -1,6 +1,6 @@
 # niri (scrollable tiling Wayland) with the Noctalia shell and greeter. A host imports exactly one modules/desktop/<ui>.nix;
 # swapping this import back to plasma.nix restores Plasma. User config (Noctalia, niri keybinds, theming) is home/niri.nix.
-{ inputs, pkgs, ... }:
+{ inputs, lib, pkgs, ... }:
 {
   imports = [
     ./common.nix
@@ -24,12 +24,23 @@
 
   # Password at the greeter so it can unlock gnome-keyring; a fingerprint login would leave it locked.
   # Fingerprint still works on Noctalia's lock screen (PAM login), sudo and polkit.
+  # Since 26.11 the greetd module turns off the default rules and only includes `login`, which
+  # silently drops the options below. Restore greetd's own stack so they take effect again.
   security.pam.services.greetd = {
+    useDefaultRules = lib.mkForce true;
+    rules = lib.genAttrs [ "account" "auth" "password" "session" ] (_: {
+      login.enable = false;
+    });
+    startSession = true;
     fprintAuth = false;
     enableGnomeKeyring = true;
     # Signal keeps its key in KWallet (home/apps.nix); unlock it at login as well.
     kwallet.enable = true;
   };
+  # pam_kwallet5 holds the login password until pam_kwallet_init collects it. Its autostart entry
+  # is X-systemd-skip (Plasma starts this unit itself), so start the unit with the niri session.
+  systemd.packages = [ pkgs.kdePackages.kwallet-pam ];
+  systemd.user.services.plasma-kwallet-pam.wantedBy = [ "graphical-session.target" ];
   programs.seahorse.enable = true;
   # The Bitwarden SSH agent stays in charge of SSH_AUTH_SOCK (bitwarden.nix).
   services.gnome.gcr-ssh-agent.enable = false;

@@ -22,9 +22,19 @@ window_id() {
 
 act() { niri msg action "$@"; }
 
+wallet_open() {
+  busctl --user call org.kde.kwalletd6 /modules/kwalletd6 org.kde.KWallet isOpen s kdewallet 2>/dev/null |
+    grep -q true
+}
+
 for entry in "${apps[@]}"; do
   app=${entry%%:*}
   if [[ -z $(window_id "$app") ]]; then
+    # Signal reads its database key from KWallet once, at startup. Started before PAM has
+    # unlocked the wallet, it gets no key and quits with "file is not a database".
+    if [[ $app == signal ]]; then
+      for _ in $(seq 30); do wallet_open && break; sleep 1; done
+    fi
     setsid -f "${entry#*:}" >/dev/null 2>&1
   fi
 done
